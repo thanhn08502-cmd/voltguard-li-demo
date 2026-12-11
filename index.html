@@ -489,6 +489,77 @@ details.vg-details summary { cursor: pointer; font-weight: 700; font-size: 12.5p
 }
 .vg-legend-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
+/* Live presenter scenario cue strip */
+.vg-demo-cue {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--ink);
+}
+.vg-demo-cue strong { color: var(--accent); }
+
+/* Dossier modal rich tables & cards */
+.vg-dos-sec { margin-bottom: 14px; }
+.vg-dos-sec h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--ink); }
+.vg-dos-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+@media (max-width: 900px) { .vg-dos-list { grid-template-columns: 1fr; } }
+.vg-dos-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: var(--surface-alt);
+  font-size: 12.2px;
+  line-height: 1.44;
+}
+.vg-dos-card strong { display: block; margin-bottom: 3px; font-size: 12.8px; color: var(--ink); }
+.vg-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+.vg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.vg-table th, .vg-table td {
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.vg-table th:last-child, .vg-table td:last-child { border-right: 0; }
+.vg-table tr:last-child td { border-bottom: 0; }
+.vg-table th { background: var(--surface-alt); font-weight: 800; color: var(--ink); }
+.vg-table .col-vg { background: rgba(31, 170, 89, 0.10); font-weight: 700; }
+.vg-table .col-cost { font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; text-align: right; }
+.vg-dos-total {
+  background: var(--accent-soft);
+  font-weight: 800;
+}
+.vg-dos-banner {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-left: 4px solid var(--lvl-0);
+  background: var(--surface-alt);
+  border-radius: 0 8px 8px 0;
+  font-size: 12.2px;
+  line-height: 1.45;
+}
+.vg-budget-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
+@media (max-width: 900px) { .vg-budget-grid { grid-template-columns: 1fr; } }
+.vg-budget-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: var(--surface-alt);
+  font-size: 12px;
+}
+.vg-budget-card.rec { border: 2px solid var(--accent); background: var(--accent-soft); }
+.vg-budget-price { font-size: 15.5px; font-weight: 800; color: var(--accent); margin: 3px 0 4px; font-variant-numeric: tabular-nums; }
+
   </style>
 </head>
 <body>
@@ -671,6 +742,7 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       badge: 'An toàn & Nắng 40°C',
       title: 'S0 · Sạc bình thường & Trưa nắng 40°C',
       shortDesc: 'Cả 2 ổ sạc 4,5 A dưới nắng gắt 1000 W/m² (vỏ tủ 57°C). Thuật toán ΔT giữ Mức 0 Xanh — không báo giả.',
+      demoCue: 'Chỉ vỏ tủ nóng 57°C dưới nắng 40°C (ngưỡng tuyệt đối 55°C báo giả), nhưng ΔT tương đối chỉ ~0,5°C → giữ Mức 0 Xanh (0% báo giả). Bấm "Mở cửa tủ" + "Xoay 360°" + "▼ Thấp" giới thiệu phần cứng 3 lớp.',
       pillar: 'Ổn định nền',
       duration_s: 260,
       envOverride: { mode: 'outdoor', T_amb_C: 40.0, RH_pct: 52.0, E_solar_Wm2: 1000.0, wind_ms: 1.5, rain_mmh: 0.0, gasoline_exhaust: false, ir_window_wet: false },
@@ -681,6 +753,7 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       badge: 'Kênh 1 · Đo dòng',
       title: 'S1 · Tăng dòng bất thường & Rò nước ổ cắm',
       shortDesc: 'Ổ 01 tăng tốc dòng (dI/dt > 0,35 A/s, vượt 6,2 A) rồi thử rò DC 42 mA → Cắt riêng Ổ 01 (Vàng + RCBO Type A 30 ms), Ổ 02 vẫn sạc.',
+      demoCue: 'Chỉ Kênh 1 cô lập từng ổ: Ổ 01 tụt về 0,0 A (cắt 2 cực KM1 + RCBO Type A cắt rò DC 42 mA trong 30 ms) trong khi Ổ 02 vẫn sạc bình thường 4,5 A — khác hẳn ổ cắm dân dụng/Type AC.',
       pillar: 'Kênh 1: Đo dòng',
       duration_s: 160,
       envOverride: { mode: 'outdoor', T_amb_C: 30.0, RH_pct: 70.0, E_solar_Wm2: 500.0, wind_ms: 1.0, rain_mmh: 15.0, gasoline_exhaust: false, ir_window_wet: false },
@@ -694,6 +767,7 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       badge: 'Kênh 2 · Nhiệt phích',
       title: 'S2 · Lỏng phích cắm quá nhiệt cực đồng',
       shortDesc: 'Ổ 02 tiếp xúc kém (Rc tăng lên 210 mΩ) → ΔT cực đồng vượt 25°C → Cắt & Khóa Ổ 02 + Đổ CHUÔNG (Mức 2 Cam) + báo LoRa.',
+      demoCue: 'Bấm "Mở cửa tủ" chỉ KM1 xanh (4,5 A) – KM2 đỏ (0,0 A): ΔT cực đồng > 25°C cắt & khóa chống tự đóng lại riêng Ổ 02 + Đổ CHUÔNG Cam (chưa hú Còi Đỏ tránh hoảng loạn).',
       pillar: 'Kênh 2: Đo nhiệt',
       duration_s: 260,
       envOverride: { mode: 'outdoor', T_amb_C: 32.0, RH_pct: 60.0, E_solar_Wm2: 600.0, wind_ms: 1.0, rain_mmh: 0.0, gasoline_exhaust: false, ir_window_wet: false },
@@ -706,6 +780,7 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       badge: '3 Kênh · Chuẩn',
       title: 'S3 · Tiền cháy pin ngoài trời (Chuỗi Vàng → Chuông Cam → Còi Đỏ)',
       shortDesc: 'Pin Ổ 02 nóng tăng nhanh → Vàng (cắt dòng) → theo dõi 15 s nhiệt vẫn tăng → Chuông Cam → Khí + Nhiệt → Đỏ (Cắt cụm + Chuông & Còi hú + Quạt + LoRa).',
+      demoCue: 'Kịch bản lõi: chỉ đồ thị đường Dòng Ổ 02 tụt thẳng 0% lúc Vàng (03:11) nhưng Nhiệt vẫn tăng sau 15 s → Chuông Cam (03:31) → Đỏ (03:43, báo sớm +226 s so với khói trần +40 s sau cháy). Bấm góc "Phòng bảo vệ" xem LCD LoRa!',
       pillar: 'Phối hợp 3 kênh',
       duration_s: 540,
       envOverride: { mode: 'outdoor', T_amb_C: 30.0, RH_pct: 62.0, E_solar_Wm2: 600.0, wind_ms: 0.0, rain_mmh: 0.0, gasoline_exhaust: false, ir_window_wet: false },
@@ -718,6 +793,7 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       badge: 'Gió 10 m/s · Nhiệt cứu',
       title: 'S4 · Gió mạnh 10 m/s thổi bay khí → Kênh Nhiệt sau cắt dòng cứu nguy',
       shortDesc: 'Gió tạt 10 m/s làm Kênh Khí bị pha loãng không chạm ngưỡng. Kênh Nhiệt cắt dòng sớm → thấy nhiệt vẫn vọt sau 15 s → vẫn đổ Chuông Cam & hú Còi Đỏ sớm!',
+      demoCue: 'Chỉ ống đo gió bay ngang (10 m/s) + cột khí xanh bị thổi bạt ra khỏi vòm (ΔH thấp). Nhờ firmware dự phòng kiểm chứng nhiệt 15 s sau cắt dòng, Kênh Nhiệt vẫn kéo lên Đỏ sớm +189,3 s!',
       pillar: 'Kênh 2 độc lập',
       duration_s: 540,
       envOverride: { mode: 'outdoor', T_amb_C: 30.0, RH_pct: 58.0, E_solar_Wm2: 500.0, wind_ms: 10.0, rain_mmh: 0.0, gasoline_exhaust: false, ir_window_wet: false },
@@ -729,7 +805,8 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       id: 'S5',
       badge: 'Mưa/Sương IP65 · Khí cứu',
       title: 'S5 · Mưa lớn & Sương mờ mắt IR (IP65) → Kênh Khí cứu nguy độc lập',
-      shortDesc: 'Mưa 60 mm/h & sương RH 98% trượt vỏ IP65 + nắp In-Use, làm mờ cửa sổ IR (τ=0,30). Kênh Khí qua màng ePTFE vẫn cắt sớm → Chuông Cam → Còi Đỏ trước khi cháy!',
+      shortDesc: 'Mưa 60 mm/h & sương RH 98% trượt vỏ IP65 + nắp In-Use, làm mờ cửa sổ IR (τ=0,24). Kênh Khí qua màng ePTFE vẫn cắt sớm → Chuông Cam → Còi Đỏ trước khi cháy!',
+      demoCue: 'Chỉ mưa 60 mm/h trượt ngoài vỏ IP65 + nắp In-Use, màn sương làm mờ IR (τ=0,24). Lúc này Kênh 3 Khí qua màng thoáng khí chống nước ePTFE cứu nguy độc lập — vẫn báo Đỏ sớm +100,6 s!',
       pillar: 'Kênh 3 độc lập + IP65',
       duration_s: 540,
       envOverride: { mode: 'outdoor', T_amb_C: 24.0, RH_pct: 98.0, E_solar_Wm2: 80.0, wind_ms: 1.6, rain_mmh: 60.0, gasoline_exhaust: false, ir_window_wet: true },
@@ -742,6 +819,7 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       badge: 'Chống báo giả',
       title: 'S6 · Chống báo giả — Khói xe xăng & Pin vừa chạy về nóng 48°C',
       shortDesc: 'Xe xăng nổ máy sát bên + xe điện vừa chạy nóng 48°C đang nguội dần (dT/dt ≤ 0). Trừ nền EMA + kiểm chứng không tăng nhiệt → KHÔNG báo cháy giả.',
+      demoCue: 'Chỉ xe máy xăng đỏ bên trái nhả khói xám bay qua vòm + pin nóng sẵn 48°C đang hạ nhiệt (dT/dt ≤ 0). Bấm thêm nút "3. Chèn xung khói xe xăng" chứng minh bộ lọc EMA giữ 0% báo giả!',
       pillar: 'Chống báo giả',
       duration_s: 260,
       envOverride: { mode: 'outdoor', T_amb_C: 31.0, RH_pct: 64.0, E_solar_Wm2: 550.0, wind_ms: 0.8, rain_mmh: 0.0, gasoline_exhaust: true, ir_window_wet: false, warm_battery_init_C: 48.0 },
@@ -752,6 +830,7 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       badge: 'Hầm sạc · Cháy lan',
       title: 'S7 · Hầm sạc kín 3 cụm (A1/B2/C3) & Ngăn cháy lan sang xe bên cạnh',
       shortDesc: 'Hầm kín ít gió (ACH=2), LoRa xuyên 2 sàn BTCT. Cả 3 kênh bắt cực sớm giữ xe bên cạnh an toàn (< 50°C) so với đối chứng cháy lan (> 210°C).',
+      demoCue: 'So sánh công bằng môi trường hầm kín 3 cụm (A1/B2/C3): khí tích nhanh nên báo Đỏ sớm tới +252,5 s (> 4 phút), bật quạt hút trần & giữ xe đỗ kế bên an toàn (< 50°C vs đối chứng cháy lan > 210°C).',
       pillar: 'Môi trường Hầm sạc',
       duration_s: 540,
       envOverride: { mode: 'basement', T_amb_C: 29.0, RH_pct: 80.0, E_solar_Wm2: 0.0, wind_ms: 0.0, rain_mmh: 0.0, ACH_basement: 2.0, gasoline_exhaust: false, ir_window_wet: false },
@@ -860,13 +939,86 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
     }
   ];
 
+  // Dữ liệu Hồ sơ Trình chiếu Hội đồng Phê duyệt (5 thẻ trực quan bổ sung cho Poster, 100% offline)
+  var DOSSIER = {
+    tabs: [
+      { id: 'overview', label: '1. Cấp thiết & Tính mới' },
+      { id: 'compare', label: '2. So sánh 5 giải pháp' },
+      { id: 'demo', label: '3. Chi tiết Demo 3D (S0–S7)' },
+      { id: 'bom', label: '4. Linh kiện, Vật liệu & Chi phí' },
+      { id: 'roadmap', label: '5. Lộ trình 10 tuần & Bàn giao' }
+    ],
+    urgency: [
+      { k: '> 73% vụ cháy do sự cố điện', v: 'Theo thống kê PCCC Hà Nội 2025, sự cố hệ thống & thiết bị điện chiếm hơn 73% tổng số vụ cháy; khu để & sạc xe máy điện tại nhà trọ, chung cư mini, KTX là điểm nóng rủi ro.' },
+      { k: 'Thông tư 31/2026/TT-BXD (Sửa đổi 01:2026 QCVN 04:2021/BXD, hiệu lực 15/12/2026)', v: 'Quy định rõ thứ tự ưu tiên số 1 bố trí khu sạc xe điện là NGOÀI TRỜI / TRÊN MẶT ĐẤT rồi mới đến bán hầm, tầng hầm — kéo theo bài toán mới: làm sao bảo vệ điện & phát hiện tiền cháy tin cậy dưới mưa, nắng 40°C, gió mạnh và khói xe xăng.' },
+      { k: 'Nghị định 106/2025/NĐ-CP & KH 436/KH-UBND', v: 'Tăng mạnh chế tài xử phạt vi phạm an toàn PCCC (lên tới hàng chục–100 triệu đồng, đình chỉ hoạt động), buộc trường học, KTX, nhà trọ phải nâng cấp hạ tầng sạc an toàn.' }
+    ],
+    novelty: [
+      { k: '1. Giải mâu thuẫn Kín nước IP65/IP66 – Cảm biến vẫn "thở"', v: 'Màng thoáng khí chống nước ePTFE ở đỉnh mái vòm chữ V ngược cho cảm biến khí VOC/H₂; cửa sổ quang học HDPE nghiêng 40° dưới mái che cho mảng IR 8×8 AMG8833; van cân bằng áp M12 chống đọng sương; mạch PCB phủ Conformal Coating.' },
+      { k: '2. Khắc phục điểm yếu ổ cắm thông minh hiện có', v: 'RCBO 2P Type A 30 mA bắt được cả dòng rò một chiều đập mạch từ bộ sạc SMPS (Type AC dân dụng dễ bỏ sót); cơ chế "Cắm trước – Cấp điện sau" triệt tiêu tia lửa; cắt độc lập 2 cực L&N từng ổ; thuật toán ΔT tương đối chống báo giả giữa trưa nắng 40°C.' },
+      { k: '3. Đồng bộ Poster 3 mức ↔ Firmware dự phòng 3 kênh độc lập + Kiểm chứng 15 s', v: 'Giữ nguyên cấu trúc 3 mức Vàng – Cam – Đỏ trên Poster, đồng thời tích hợp thuật toán dự phòng trong firmware: bất kỳ kênh nào bất thường đều cắt riêng ổ lỗi (Vàng) rồi theo dõi 15 s — nếu đã ngắt điện mà nhiệt vẫn tăng thì vẫn đổ Chuông Cam & hú Còi Đỏ ngay cả khi gió 10 m/s thổi bay khí (S4), hoặc Kênh Khí cứu nguy độc lập khi sương mờ IR (S5).' },
+      { k: '4. Chạy cứng tại biên độc lập Wi-Fi + Định vị chính xác từng ổ', v: 'Tủ tự cắt và hú còi độc lập không cần Internet/App; truyền mã "Cụm • Ổ" qua sóng LoRa 433 MHz xuyên tường bê tông bằng pin dự phòng LiFePO4 12,8 V 6 Ah về Hộp thu Phòng bảo vệ.' }
+    ],
+    compareHeaders: ['Tiêu chí đánh giá', 'Ổ cắm dân dụng bãi xe', 'Ổ cắm Wi-Fi (Hunonic / Rạng Đông)', 'Tủ/Trụ sạc công cộng phổ thông', 'Đầu báo khói trần truyền thống', 'VoltGuard-Li Outdoor'],
+    compareRows: [
+      ['An toàn điện (RCBO Type A + SPD + PE < 4 Ω)', 'Không có / dễ giật', 'Chỉ relay 1 cực quá tải', 'Có CB cơ bản, ít Type A từng cụm', 'Không bảo vệ nguồn sạc', 'Đủ RCBO Type A 30 mA + SPD T2 + PE + cắt 2 cực L&N'],
+      ['Chống nẹt tia lửa khi cắm sạc', 'Không (dễ đánh lửa)', 'Không', 'Có ở trụ chuẩn AC EV', 'Không liên quan', 'Có ("Cắm trước – Cấp điện sau")'],
+      ['Chịu mưa gió ngoài trời (IP65/IP66)', 'Không (dễ ngấm nước)', 'Trong nhà (không IP65)', 'Có vỏ chống nước', 'Kém ngoài trời (gió thổi loãng)', 'Vỏ IP65 + 2 ổ nắp In-Use IP66 + màng ePTFE'],
+      ['Phát hiện lỏng phích quá nhiệt cực đồng', 'Không', 'Hiếm / chỉ cảm biến vỏ', 'Ít có đo ΔT cực đồng', 'Không', 'NTC đo ΔT > 25°C chống báo giả nắng 40°C'],
+      ['Phát hiện tiền cháy trước khi bùng lửa', 'Không', 'Không (chỉ hẹn giờ tắt)', 'Chủ yếu cắt quá tải / đầy pin', 'Chỉ kêu SAU khi đã cháy khói dày', 'Mảng IR 8×8 + khí VOC/H₂ + kiểm chứng 15 s sau cắt'],
+      ['Chịu gió 10 m/s & sương mờ ngoài trời', 'Không áp dụng', 'Không áp dụng', 'Không có cảm biến tiền cháy', 'Mù khi có gió ngoài trời', '3 kênh độc lập cứu nguy chéo (S4 & S5)'],
+      ['Chống báo giả khói xe xăng & pin nóng sẵn', 'Không áp dụng', 'Không áp dụng', 'Không áp dụng', 'Dễ báo giả bụi/khói xe', 'Trừ nền động EMA + kiểm dT/dt ≤ 0 (S6)'],
+      ['Độc lập Wi-Fi & định vị mã cụm/ổ khi mất điện', 'Không', 'Mất Wi-Fi là mất kiểm soát', 'Phụ thuộc 4G/Wi-Fi & cloud', 'Báo theo vùng lớn, không rõ ổ', 'Chạy biên + Pin LiFePO4 + LoRa 433 MHz rõ từng ổ'],
+      ['Chi phí ước tính tham khảo tại VN', '~100–250 nghìn đ', '~160–450 nghìn đ/ổ', '~15–40+ triệu/trụ (hoặc chia doanh thu)', 'Theo hệ tòa nhà (khó lắp bãi hở)', 'Mẫu 11 tr (gọn 8,2 tr) · Lô 4–6 ổ: ~1,8–2,4 tr/ổ']
+    ],
+    demoParts: [
+      { part: 'Khung 3D + Nút Mở cửa tủ + Xoay 360° + ▼ Thấp', say: 'Chỉ toàn bộ cấu tạo 3 lớp thật khớp Poster: thanh đồng PE, SPD T2, RCBO A, 2 contactor KM1/KM2 đổi màu xanh–đỏ theo trạng thái cắt thật, mạch ESP32/LoRa, pin LiFePO4, ổ In-Use, mái vòm chữ V ngược, cửa sổ IR 40° + nón FOV 60° (0,92 m) và màng ePTFE.' },
+      { part: 'Chuỗi 4 bước & 3 thẻ Kênh độc lập', say: 'Làm rõ tính cô lập từng ổ: ở Mức Vàng & Cam chỉ ngắt riêng ổ lỗi (VD: Ổ 02 về 0,0 A), ổ bình thường (Ổ 01: 4,5 A) vẫn sạc liên tục; chỉ Mức 3 Đỏ mới cắt toàn cụm KM1+KM2.' },
+      { part: 'Đồ thị 3 kênh quy chuẩn (% ngưỡng)', say: 'Quy cả 3 đại lượng (A, °C, ppm) về chung trục % ngưỡng với vạch đỏ 100%. Đường xanh vẽ riêng dòng Ổ lỗi nên tụt thẳng 90° về 0% ngay vạch Vàng — làm nổi bật đường cam Nhiệt tiếp tục leo lên sau khi đã mất điện.' },
+      { part: 'Mảng nhiệt IR 8×8 & Hộp thu Phòng bảo vệ', say: 'Lưới 8×8 gốc đặt cạnh bản nội suy Inferno, tự hiện nhãn BÃO HÒA 80°C đúng datasheet Panasonic AMG8833. Góc camera Phòng bảo vệ hiển thị LCD 1024×512 đồng bộ LoRa + 2 sóng âm Chuông Cam & Còi Đỏ.' }
+    ],
+    materials: [
+      { item: 'Vỏ tủ điện IP65 (400×600×220 hoặc ABS 400×500)', why: 'Cách điện/chống gỉ, có gioăng cao su kín bụi & tia nước mưa tạt ngoài trời (IEC 60529).' },
+      { item: 'Khung trụ thép hộp sơn tĩnh điện & Mái vòm chữ V ngược (tôn/nhôm tấm)', why: 'Chịu lực gió ngoài trời, độ dốc ~28–30° + vách chắn gió hai bên giúp gom khí nhẹ H₂/VOC tập trung về đỉnh.' },
+      { item: 'Màng thoáng khí chống nước ePTFE & Van cân bằng áp M12', why: 'Cho phân tử khí khuếch tán qua cảm biến nhưng chặn giọt nước mưa & triệt tiêu đọng sương do chênh nhiệt ngày–đêm.' },
+      { item: 'Cửa sổ quang học HDPE nghiêng 40°', why: 'Nhựa HDPE truyền tia hồng ngoại xa (LWIR ~8–14 µm tốt hơn kính thường vốn chắn IR), góc nghiêng 40° giúp trượt nước và soi thẳng hộc pin.' },
+      { item: 'Lớp phủ bảo vệ mạch Conformal Coating', why: 'Phủ kín board ESP32/cảm biến chống ẩm mốc, ăn mòn muối/sương đêm khi đặt lâu dài ngoài trời và tầng hầm RH 80–95%.' }
+    ],
+    bomGroups: [
+      { grp: 'A. Lớp 1 & 3 — An toàn điện & Cắt 2 cực', items: 'RCBO 2P Type A 30 mA (650k) · SPD Type 2 (850k) · 2× Contactor 2P 20A (360k) · 2× Ổ cắm In-Use IP66 (560k) · 2× PZEM-004T (360k) · Thanh PE, cọc tiếp địa, cáp, cổ PG (420k)', cost: '3.200.000 đ' },
+      { grp: 'B. Lớp 2 — Cảm biến tiền cháy & Chống ẩm', items: '2× Mảng IR 8×8 AMG8833 (1.360k) · Cảm biến lai VOC SGP40 + H₂ MQ-8 (280k) · 3× NTC 10k cực đồng & nền tủ (60k) · Màng ePTFE + tấm HDPE + van M12 + Conformal Coating (300k)', cost: '2.000.000 đ' },
+      { grp: 'C. Xử lý biên, LoRa & Hộp thu Phòng bảo vệ', items: '2× ESP32 (220k) · 2× LoRa SX1278 433 MHz + anten (320k) · Pin LiFePO4 12,8 V 6 Ah + nguồn/sạc 12 V (720k) · Hộp thu LCD, đèn 3 màu, chuông + còi 12 V, relay quạt (640k) · Gia công PCB 2 lớp (400k)', cost: '2.300.000 đ' },
+      { grp: 'D. Cơ khí vỏ IP65 & Mái vòm gom khí', items: 'Vỏ tủ điện ngoài trời IP65 có gioăng & mái che (950k) · Gia công trụ thép hộp sơn chống gỉ, mái vòm chữ V ngược, vách chắn gió & khay sạc cách ẩm (1.250k)', cost: '2.200.000 đ' },
+      { grp: 'E. Vật tư thử nghiệm an toàn & Dự phòng (~10%)', items: 'Tấm gia nhiệt điện trở giả lập pin nóng, mạch tạo dòng rò chuẩn thử RCBO, phụ kiện phun nước thử IP (450k) · Dự phòng trượt giá & thay thế linh kiện (850k)', cost: '1.300.000 đ' }
+    ],
+    budgetOptions: [
+      { name: 'PA-0: Bản Mẫu Tinh gọn Sinh viên', total: '~8.200.000 đ', note: 'Dùng 1 mắt AMG8833 luân phiên kiểm thử 2 ô + vỏ ABS 300×400 + khung mô hình gọn. Giữ đủ 100% nguyên lý 3 lớp & 3 kênh độc lập.' },
+      { name: 'PA-1: Bản Đầy đủ Thí điểm UTT (Khuyên duyệt)', total: '~11.000.000 đ', note: 'Đủ 2 mắt IR độc lập, vỏ tủ công nghiệp IP65, mái vòm thực tế chịu mưa gió bãi xe UTT + hộp thu LoRa hoàn chỉnh.' },
+      { name: 'Sản xuất lô ≥ 50 cụm (tích hợp 4–6 ổ)', total: '~1,8 – 2,4 tr / ổ sạc', note: '1 hộp thu quản lý hàng chục cụm + 1 PCB/mái vòm chung 4–6 ổ giúp hạ giá thành rất mạnh cho nhà trọ & KTX.' }
+    ],
+    deliverables: [
+      { name: '1. 01 Tủ cụm sạc mẫu ngoài trời IP65/IP66 + Mái vòm chữ V ngược', kpi: 'RCBO Type A ngắt rò ≥ 30 mA trong < 40 ms; cắt độc lập KM1/KM2 cả L&N (ổ kia giữ nguyên); test phun nước bên trong khô ráo; pin LiFePO4 duy trì MCU+LoRa khi cắt lưới.' },
+      { name: '2. 01 Hộp thu trung tâm Phòng bảo vệ (LoRa 433 MHz)', kpi: 'Hiển thị rõ mã cụm/ổ (CỤM B2 • Ổ 02), đèn + chuông + còi 3 mức; truyền nhận tin cậy ≥ 30–50 m xuyên tường, độ trễ < 2 s, độc lập Wi-Fi.' },
+      { name: '3. 01 Bản sao số 3D tương tác (ĐÃ HOÀN THIỆN)', kpi: 'Chạy 100% offline & online 24/7, vượt qua 8/8 kịch bản kiểm thử tự động (0% báo giả S0/S6, báo sớm S3/S4/S5/S7), tích hợp 9 nguồn khoa học.' },
+      { name: '4. Bộ Hồ sơ Kỹ thuật & Báo cáo Thực nghiệm Định lượng', kpi: 'Sơ đồ nguyên lý, PCB, bản vẽ cơ khí, firmware, quy trình lắp đặt 6 bước, báo cáo đo thực tế 4 kịch bản sự cố an toàn + test phun nước + chống báo giả.' }
+    ],
+    roadmap: [
+      { phase: 'GĐ 0 (Đã xong)', time: 'Trước phê duyệt', work: 'Nghiên cứu tiêu chuẩn/datasheet, dựng Digital Twin 3D kiểm chứng 8 kịch bản, phát hiện rủi ro gió 10 m/s & sương mờ để hoàn thiện thuật toán dự phòng 3 kênh độc lập + 15 s.', milestone: 'M0: Demo 3D chạy thực tế + Hồ sơ thiết kế khởi điểm.' },
+      { phase: 'GĐ 1 — Thiết kế & Bench Test', time: 'Tuần 1 – Tuần 3', work: 'Vẽ sơ đồ nguyên lý cách ly, thiết kế PCB 2 lớp, bản vẽ cơ khí mái vòm; đặt mua vật tư theo BOM; lắp bench test đọc đủ 3 kênh cảm biến, cắt KM1/KM2 và thu phát LoRa tại Phòng TN UTT.', milestone: 'M1 (Tuần 3): GVHD duyệt bản vẽ; mạch thử nghiệm chạy ổn định 3 kênh.' },
+      { phase: 'GĐ 2 — Gia công & Lắp ráp', time: 'Tuần 4 – Tuần 7', work: 'Gia công khung trụ, mái vòm chữ V ngược, khoét vỏ IP65 lắp 2 ổ In-Use, cửa sổ HDPE 40°, màng ePTFE, van áp; hàn PCB phủ Conformal Coating; lắp tủ 2 ổ + hộp thu LoRa + nạp firmware hoàn chỉnh.', milestone: 'M2 (Tuần 7): Hoàn thiện phần cứng đồng bộ, nghiệm thu nguội an toàn điện.' },
+      { phase: 'GĐ 3 — Thực nghiệm & Bàn giao', time: 'Tuần 8 – Tuần 10', work: 'Đo cách điện/tiếp địa/RCBO; chạy 4 kịch bản sự cố an toàn (điện trở gia nhiệt giả lập & hơi dung môi chuẩn — KHÔNG đốt pin thật), test phun nước, test chống báo giả tại bãi xe UTT; hiệu chỉnh ngưỡng & bàn giao.', milestone: 'M3 (Tuần 10): Bàn giao trọn bộ 4 sản phẩm & Báo cáo nghiệm thu.' }
+    ],
+    labSafety: 'CAM KẾT AN TOÀN THỬ NGHIỆM: Tuyệt đối KHÔNG kích cháy/nổ pin Li-ion thật trong trường. Mọi bài thử Kênh Nhiệt & Khí sử dụng tấm gia nhiệt điện trở kiểm soát nhiệt độ và hơi dung môi/khí chuẩn nồng độ thấp an toàn tại Phòng TN Điện tử – Viễn thông UTT (tận dụng miễn phí oscilloscope, đồng hồ cách điện/tiếp địa, nguồn tải giả). Cấu hình LoRa 433 MHz bản thực tế tuân thủ Thông tư 08/2021/TT-BTTTT.'
+  };
+
   var api = {
     CONFIG: CONFIG,
     SCENARIOS: SCENARIOS,
     SCENARIO_MAP: SCENARIO_MAP,
     EDITABLE_THRESHOLDS: EDITABLE_THRESHOLDS,
     REFERENCE_GROUPS: REFERENCE_GROUPS,
-    REFERENCES: REFERENCES
+    REFERENCES: REFERENCES,
+    DOSSIER: DOSSIER
   };
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -3611,6 +3763,8 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       presentMode: false,
       refModalOpen: false,
       refGroup: 'all',
+      dossierOpen: false,
+      dossierTab: 'overview',
       rightCollapsed: false,
       doorOpen: false,
       showFov: true,
@@ -3645,8 +3799,9 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       '    </div>',
       '    <span id="vg-clock" class="vg-clock">00:00 / 09:00</span>',
       '    <button type="button" id="btn-sound" class="vg-btn">Âm thanh: Tắt</button>',
-      '    <button type="button" id="btn-refs" class="vg-btn">Tài liệu nguồn (9)</button>',
-      '    <button type="button" id="btn-toggle-right" class="vg-btn">Thu gọn bảng phải</button>',
+      '    <button type="button" id="btn-dossier" class="vg-btn">Hồ sơ & So sánh</button>',
+      '    <button type="button" id="btn-refs" class="vg-btn">Nguồn (9)</button>',
+      '    <button type="button" id="btn-toggle-right" class="vg-btn">Ẩn bảng phải</button>',
       '  </div>',
       '</header>',
 
@@ -3705,6 +3860,7 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       '        <div id="step-3" class="vg-step"><strong>4. Mức Đỏ — Chuông + Còi hú</strong><span>Cắt cụm + Quạt + LoRa phòng bảo vệ</span><span id="step-3-t" class="vg-step-time">Chưa kích hoạt</span></div>',
       '      </div>',
       '      <div id="vg-reason" class="vg-reason">Hệ thống đang giám sát 3 kênh độc lập (Dòng – Nhiệt – Khí).</div>',
+      '      <div id="vg-demo-cue" class="vg-demo-cue"><strong>Trọng tâm thuyết trình:</strong> Đang tải hướng dẫn kịch bản...</div>',
       '    </div>',
 
       '    <div class="vg-ch-grid">',
@@ -3804,6 +3960,22 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       '      <strong>' + CFG.CONFIG.meta.disclaimer + '</strong>',
       '    </div>',
       '  </div>',
+      '</div>',
+      '<div id="vg-dossier-modal" class="vg-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vg-dos-title">',
+      '  <div class="vg-modal-dialog">',
+      '    <div class="vg-modal-head">',
+      '      <div>',
+      '        <h2 id="vg-dos-title">Hồ sơ Trình chiếu Hội đồng — VoltGuard-Li Outdoor (UTT)</h2>',
+      '      </div>',
+      '      <button type="button" id="btn-close-dossier" class="vg-btn">Đóng (Esc)</button>',
+      '    </div>',
+      '    <div id="vg-dos-tabs" class="vg-ref-tabs"></div>',
+      '    <div id="vg-dos-body" class="vg-modal-body"></div>',
+      '    <div class="vg-modal-foot">',
+      '      <span>Bổ sung trực tiếp cho Poster dự thi TTST-02-2800 (Tác giả: Phạm Tiến Đạt · GVHD: TS. Nguyễn Thành Vinh – Trần Thị Phương Thanh)</span>',
+      '      <strong>' + CFG.CONFIG.meta.disclaimer + '</strong>',
+      '    </div>',
+      '  </div>',
       '</div>'
     ].join('\n');
 
@@ -3818,6 +3990,11 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       btnPlay: document.getElementById('btn-play'),
       btnReset: document.getElementById('btn-reset'),
       btnSound: document.getElementById('btn-sound'),
+      btnDossier: document.getElementById('btn-dossier'),
+      btnCloseDossier: document.getElementById('btn-close-dossier'),
+      dosModal: document.getElementById('vg-dossier-modal'),
+      dosTabs: document.getElementById('vg-dos-tabs'),
+      dosBody: document.getElementById('vg-dos-body'),
       btnRefs: document.getElementById('btn-refs'),
       btnOpenRefsSide: document.getElementById('btn-open-refs-side'),
       btnCloseRefs: document.getElementById('btn-close-refs'),
@@ -3847,6 +4024,7 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       pillFan: document.getElementById('pill-fan'),
       pillWatch: document.getElementById('pill-watch'),
       reason: document.getElementById('vg-reason'),
+      demoCue: document.getElementById('vg-demo-cue'),
       cardCh1: document.getElementById('card-ch1'),
       cardCh2: document.getElementById('card-ch2'),
       cardCh3: document.getElementById('card-ch3'),
@@ -3968,8 +4146,119 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
 
     function setRefModalOpen(flag) {
       state.refModalOpen = !!flag;
+      if (state.refModalOpen) setDossierOpen(false);
       els.refModal.classList.toggle('open', state.refModalOpen);
       els.btnRefs.classList.toggle('active', state.refModalOpen);
+    }
+
+    // Populate 5-tab Approval Dossier Modal (Cấp thiết · So sánh · Chi tiết Demo · Linh kiện/Chi phí · Lộ trình/Bàn giao)
+    var DOS = CFG.DOSSIER;
+    function renderDossierTab(tabId) {
+      state.dossierTab = tabId || 'overview';
+      var tBtns = els.dosTabs.querySelectorAll('button');
+      for (var i = 0; i < tBtns.length; i++) {
+        tBtns[i].classList.toggle('active', tBtns[i].dataset.dt === state.dossierTab);
+      }
+      var html = '';
+      if (state.dossierTab === 'overview') {
+        html += '<div class="vg-dos-sec"><h3>1. Tính cấp thiết & Khoảng trống ngoài thực tế</h3><div class="vg-dos-list">';
+        DOS.urgency.forEach(function (u) {
+          html += '<div class="vg-dos-card"><strong>' + u.k + '</strong>' + u.v + '</div>';
+        });
+        html += '</div></div>';
+        html += '<div class="vg-dos-sec"><h3>2. 4 Điểm mới & Sáng tạo cốt lõi (Đồng bộ Poster ↔ Firmware Demo 3D)</h3><div class="vg-dos-list">';
+        DOS.novelty.forEach(function (n) {
+          html += '<div class="vg-dos-card"><strong>' + n.k + '</strong>' + n.v + '</div>';
+        });
+        html += '</div></div>';
+      } else if (state.dossierTab === 'compare') {
+        html += '<div class="vg-dos-sec"><h3>So sánh trực diện VoltGuard-Li Outdoor với 4 nhóm giải pháp hiện có tại Việt Nam</h3>';
+        html += '<div class="vg-table-wrap"><table class="vg-table"><thead><tr>';
+        DOS.compareHeaders.forEach(function (h, idx) {
+          html += '<th' + (idx === DOS.compareHeaders.length - 1 ? ' class="col-vg"' : '') + '>' + h + '</th>';
+        });
+        html += '</tr></thead><tbody>';
+        DOS.compareRows.forEach(function (row) {
+          html += '<tr>';
+          row.forEach(function (cell, idx) {
+            var cls = idx === row.length - 1 ? ' class="col-vg"' : '';
+            html += '<td' + cls + '>' + (idx === 0 ? '<strong>' + cell + '</strong>' : cell) + '</td>';
+          });
+          html += '</tr>';
+        });
+        html += '</tbody></table></div></div>';
+      } else if (state.dossierTab === 'demo') {
+        html += '<div class="vg-dos-sec"><h3>1. Giải thích nhanh 4 thành phần chính trên màn hình Demo 3D</h3><div class="vg-dos-list">';
+        DOS.demoParts.forEach(function (dp) {
+          html += '<div class="vg-dos-card"><strong>' + dp.part + '</strong>' + dp.say + '</div>';
+        });
+        html += '</div></div>';
+        html += '<div class="vg-dos-sec"><h3>2. Bản đồ 8 kịch bản kiểm chứng (S0–S7) — bấm để chạy ngay</h3>';
+        html += '<div class="vg-table-wrap"><table class="vg-table"><thead><tr><th>Mã</th><th>Kịch bản & Mục tiêu chứng minh</th><th>Trọng tâm chỉ & nói trên màn hình</th><th>Thao tác</th></tr></thead><tbody>';
+        CFG.SCENARIOS.forEach(function (sc) {
+          html += '<tr><td><strong>' + sc.id + '</strong></td><td><strong>' + sc.title + '</strong><br><span style="color:var(--muted)">' + sc.shortDesc + '</span></td><td>' + (sc.demoCue || '') + '</td><td><button type="button" class="vg-btn primary dos-run-btn" data-run-sid="' + sc.id + '">Chạy ' + sc.id + '</button></td></tr>';
+        });
+        html += '</tbody></table></div></div>';
+      } else if (state.dossierTab === 'bom') {
+        html += '<div class="vg-dos-sec"><h3>1. Vật liệu cơ khí & giải pháp bảo vệ môi trường ngoài trời</h3><div class="vg-dos-list">';
+        DOS.materials.forEach(function (m) {
+          html += '<div class="vg-dos-card"><strong>' + m.item + '</strong>' + m.why + '</div>';
+        });
+        html += '</div></div>';
+        html += '<div class="vg-dos-sec"><h3>2. Dự toán Linh kiện & Chế tạo Prototype (giá tham khảo VN 2025–2026)</h3>';
+        html += '<div class="vg-table-wrap"><table class="vg-table"><thead><tr><th>Nhóm hạng mục</th><th>Chi tiết linh kiện & vật tư chính</th><th style="text-align:right">Ước tính</th></tr></thead><tbody>';
+        DOS.bomGroups.forEach(function (bg) {
+          html += '<tr><td><strong>' + bg.grp + '</strong></td><td>' + bg.items + '</td><td class="col-cost">' + bg.cost + '</td></tr>';
+        });
+        html += '<tr class="vg-dos-total"><td colspan="2">TỔNG PHƯƠNG ÁN 1 — 01 Hệ thống Mẫu Đầy đủ (01 Tủ 2 ổ + Mái vòm + 01 Hộp thu Phòng bảo vệ)</td><td class="col-cost">11.000.000 đ</td></tr>';
+        html += '</tbody></table></div>';
+        html += '<div class="vg-budget-grid">';
+        DOS.budgetOptions.forEach(function (bo, idx) {
+          html += '<div class="vg-budget-card' + (idx === 1 ? ' rec' : '') + '"><strong>' + bo.name + '</strong><div class="vg-budget-price">' + bo.total + '</div><div>' + bo.note + '</div></div>';
+        });
+        html += '</div>';
+        html += '<div class="vg-dos-banner"><strong>Tận dụng nguồn lực sẵn có (0 VNĐ):</strong> Máy hiện sóng (oscilloscope), nguồn lập trình, đồng hồ đo cách điện/tiếp địa và tải giả tận dụng trực tiếp tại Phòng TN Điện tử – Viễn thông UTT.</div></div>';
+      } else if (state.dossierTab === 'roadmap') {
+        html += '<div class="vg-dos-sec"><h3>1. Danh mục 4 Sản phẩm Bàn giao & Tiêu chí Nghiệm thu đo kiểm</h3>';
+        html += '<div class="vg-table-wrap"><table class="vg-table"><thead><tr><th>Sản phẩm bàn giao</th><th>Tiêu chí nghiệm thu định lượng tại phòng lab UTT</th></tr></thead><tbody>';
+        DOS.deliverables.forEach(function (d) {
+          html += '<tr><td><strong>' + d.name + '</strong></td><td>' + d.kpi + '</td></tr>';
+        });
+        html += '</tbody></table></div></div>';
+        html += '<div class="vg-dos-sec"><h3>2. Lộ trình Triển khai 3 Giai đoạn (10 tuần — khớp Poster)</h3>';
+        html += '<div class="vg-table-wrap"><table class="vg-table"><thead><tr><th>Giai đoạn</th><th>Thời gian</th><th>Đầu việc kỹ thuật chính</th><th>Mốc nghiệm thu</th></tr></thead><tbody>';
+        DOS.roadmap.forEach(function (r) {
+          html += '<tr><td><strong>' + r.phase + '</strong></td><td style="white-space:nowrap">' + r.time + '</td><td>' + r.work + '</td><td><strong>' + r.milestone + '</strong></td></tr>';
+        });
+        html += '</tbody></table></div>';
+        html += '<div class="vg-dos-banner">' + DOS.labSafety + '</div></div>';
+      }
+      els.dosBody.innerHTML = html;
+      els.dosBody.querySelectorAll('.dos-run-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var sid = btn.dataset.runSid;
+          setDossierOpen(false);
+          loadScenario(sid);
+        });
+      });
+    }
+
+    DOS.tabs.forEach(function (t, idx) {
+      var tb = document.createElement('button');
+      tb.type = 'button';
+      tb.className = 'vg-btn' + (idx === 0 ? ' active' : '');
+      tb.dataset.dt = t.id;
+      tb.textContent = t.label;
+      tb.addEventListener('click', function () { renderDossierTab(t.id); });
+      els.dosTabs.appendChild(tb);
+    });
+    renderDossierTab('overview');
+
+    function setDossierOpen(flag) {
+      state.dossierOpen = !!flag;
+      if (state.dossierOpen && state.refModalOpen) setRefModalOpen(false);
+      els.dosModal.classList.toggle('open', state.dossierOpen);
+      els.btnDossier.classList.toggle('active', state.dossierOpen);
     }
 
     function syncSlidersFromEnv(env) {
@@ -4132,6 +4421,10 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
 
       var snap0 = state.sim.snapshot();
       syncSlidersFromEnv(snap0.env);
+      var scObj = CFG.SCENARIO_MAP[sid];
+      if (els.demoCue && scObj) {
+        els.demoCue.innerHTML = '<strong>Trọng tâm thuyết trình (' + scObj.id + '):</strong> ' + (scObj.demoCue || scObj.shortDesc);
+      }
       state.history.push({ t: 0, current: snap0.pct.current, thermal: snap0.pct.thermal, gas: snap0.pct.gas });
       updateUi(snap0);
     }
@@ -4180,7 +4473,7 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
     els.btnRight.addEventListener('click', function () {
       state.rightCollapsed = !state.rightCollapsed;
       els.layout.classList.toggle('collapsed-right', state.rightCollapsed);
-      els.btnRight.textContent = state.rightCollapsed ? 'Hiện bảng phải' : 'Thu gọn bảng phải';
+      els.btnRight.textContent = state.rightCollapsed ? 'Hiện bảng phải' : 'Ẩn bảng phải';
       setTimeout(function () { scene3d.resize(); }, 60);
     });
 
@@ -4261,6 +4554,11 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
       setTimeout(function () { scene3d.resize(); }, 60);
     }
     els.btnPresent.addEventListener('click', function () { setPresentMode(!state.presentMode); });
+    els.btnDossier.addEventListener('click', function () { setDossierOpen(!state.dossierOpen); });
+    els.btnCloseDossier.addEventListener('click', function () { setDossierOpen(false); });
+    els.dosModal.addEventListener('click', function (e) {
+      if (e.target === els.dosModal) setDossierOpen(false);
+    });
     els.btnRefs.addEventListener('click', function () { setRefModalOpen(!state.refModalOpen); });
     els.btnOpenRefsSide.addEventListener('click', function () { setRefModalOpen(true); });
     els.btnCloseRefs.addEventListener('click', function () { setRefModalOpen(false); });
@@ -4269,11 +4567,12 @@ ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode
     });
     root.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        if (state.refModalOpen) setRefModalOpen(false);
+        if (state.dossierOpen) setDossierOpen(false);
+        else if (state.refModalOpen) setRefModalOpen(false);
         else if (state.presentMode) setPresentMode(false);
         return;
       }
-      if (state.refModalOpen) return;
+      if (state.refModalOpen || state.dossierOpen) return;
       var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
       if (e.key === 'ArrowLeft') { e.preventDefault(); scene3d.stepOrbitDeg(-18); }
